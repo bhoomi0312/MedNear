@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedNear — Healthcare, Found Instantly</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <!-- Link to external CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav>
+    <div class="logo" onclick="window.scrollTo(0,0)">
+      <div class="logo-cross">
+        <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="0" width="4" height="14" rx="1" fill="#041c18"/>
+          <rect x="0" y="5" width="14" height="4" rx="1" fill="#041c18"/>
+        </svg>
+      </div>
+      Med<span>Near</span>
+    </div>
+    <ul>
+      <li><a href="#categories">Browse</a></li>
+      <li><a href="#nearby">Nearby</a></li>
+      <li><a href="#map">Live Map</a></li>
+      <li><a href="#emergency" style="color: var(--urgent);">Emergency</a></li>
+      <li><a href="#nearby" class="nav-cta">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <div class="hero">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="hero-badge">
+      <span class="pulse-dot"></span>
+      Live — 4,200+ facilities near you
+    </div>
+
+    <h1>Healthcare<br /><em>right where</em><br />you need it.</h1>
+    <p class="hero-sub">Find hospitals, clinics, pharmacies, and specialists in your area — with real-time availability, wait times, and instant booking.</p>
+
+    <div class="search-wrap">
+      <div class="search-bar">
+        <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input class="search-input" id="mainSearch" type="text" placeholder="Search hospitals, doctors, pharmacies…" />
+        <div class="search-divider"></div>
+        <button class="loc-btn" id="locBtn">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="locText">Use my location</span>
+        </button>
+        <button class="search-btn" onclick="document.getElementById('nearby').scrollIntoView()">Search</button>
+      </div>
+      <div class="quick-chips">
+        <span class="chip" data-query="emergency">🏥 Emergency</span>
+        <span class="chip" data-query="pharmacy">💊 Pharmacy</span>
+        <span class="chip" data-query="dental">🦷 Dental</span>
+        <span class="chip" data-query="pediatric">👶 Pediatrics</span>
+        <span class="chip" data-query="diagnostic">🧬 Diagnostics</span>
+        <span class="chip" data-query="mental">🧠 Mental Health</span>
+        <span class="chip" data-query="cardiology">❤️ Cardiology</span>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-item"><div class="stat-num">4.2K+</div><div class="stat-label">Facilities</div></div>
+      <div class="stat-item"><div class="stat-num">12K+</div><div class="stat-label">Doctors</div></div>
+      <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">Satisfaction</div></div>
+      <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">Support</div></div>
+    </div>
+  </div>
+
+  <!-- ─── EMERGENCY BANNER ─── -->
+  <section id="emergency" class="reveal">
+    <div class="emergency-banner">
+      <div class="em-icon">🚨</div>
+      <div class="em-text">
+        <h3>Need Emergency Help?</h3>
+        <p>In a life-threatening situation? Find the nearest emergency room right now or call an ambulance immediately. Every second counts.</p>
+      </div>
+      <div class="em-actions">
+        <button class="btn-emergency" onclick="filterData('emergency'); document.getElementById('nearby').scrollIntoView()">📍 Nearest ER</button>
+        <button class="btn-emergency" style="background: rgba(255,87,87,.15); border:1px solid rgba(255,87,87,.3);" onclick="alert('Dialing 108...')">📞 Call 108</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CATEGORIES ─── -->
+  <section id="categories" class="reveal">
+    <div class="section-tag">Browse by Type</div>
+    <div class="header-row">
+      <div>
+        <h2 class="section-title">Find the care<br /><em>you need</em></h2>
+        <p class="section-sub">From urgent care to routine checkups — every type of medical facility, at your fingertips.</p>
+      </div>
+    </div>
+    <div class="cats-grid">
+      <div class="cat-card" data-query="hospital"><div class="cat-icon">🏥</div><div class="cat-name">Hospitals</div><div class="cat-count">386 nearby</div></div>
+      <div class="cat-card" data-query="pharmacy"><div class="cat-icon">💊</div><div class="cat-name">Pharmacies</div><div class="cat-count">1,204 nearby</div></div>
+      <div class="cat-card" data-query="diagnostic"><div class="cat-icon">🩺</div><div class="cat-name">Clinics</div><div class="cat-count">512 nearby</div></div>
+      <div class="cat-card" data-query="dental"><div class="cat-icon">🦷</div><div class="cat-name">Dental</div><div class="cat-count">278 nearby</div></div>
+      <div class="cat-card" data-query="pediatric"><div class="cat-icon">👶</div><div class="cat-name">Pediatrics</div><div class="cat-count">143 nearby</div></div>
+      <div class="cat-card" data-query="diagnostic"><div class="cat-icon">🧬</div><div class="cat-name">Labs & Tests</div><div class="cat-count">329 nearby</div></div>
+      <div class="cat-card" data-query="mental"><div class="cat-icon">🧠</div><div class="cat-name">Mental Health</div><div class="cat-count">89 nearby</div></div>
+      <div class="cat-card" data-query="cardiology"><div class="cat-icon">❤️</div><div class="cat-name">Cardiology</div><div class="cat-count">61 nearby</div></div>
+    </div>
+  </section>
+
+  <!-- ─── NEARBY FACILITIES ─── -->
+  <section id="nearby" class="reveal">
+    <div class="header-row">
+      <div>
+        <div class="section-tag">Near You</div>
+        <h2 class="section-title"><em>Top-rated</em> facilities<br />close to you</h2>
+      </div>
+      <a href="#" class="see-all" onclick="clearFilters(event)">Clear Filters ↺</a>
+    </div>
+    
+    <div class="cards-grid" id="facilityGrid">
+      <div class="no-results">No facilities found matching your search.</div>
+
+      <!-- Card 1 -->
+      <div class="fac-card">
+        <div class="fac-img" style="background: linear-gradient(135deg,#0a3028,#041c18);">
+          <div class="fac-img-icon">🏥</div>
+          <div class="fac-img-gradient"></div>
+          <div class="fac-badge open">Open Now</div>
+          <div class="fac-dist">📍 0.8 km</div>
+        </div>
+        <div class="fac-body">
+          <div class="fac-type">Multi-Specialty Hospital</div>
+          <div class="fac-name">Apollo Hospital Delhi</div>
+          <div class="fac-address">Sarita Vihar, New Delhi</div>
+          <div class="fac-tags">
+            <span class="fac-tag">ICU</span><span class="fac-tag">Emergency</span><span class="fac-tag">Surgery</span><span class="fac-tag">Cardiology</span>
+          </div>
+          <div class="fac-meta">
+            <span class="fac-rating">★ 4.8</span><span class="fac-reviews">(2.1k reviews)</span><span class="fac-wait">Wait: <strong>~12 min</strong></span>
+          </div>
+          <div class="fac-actions">
+            <button class="btn-dir" onclick="window.open('https://maps.google.com')">Directions</button>
+            <button class="btn-book" onclick="openBookingModal('Apollo Hospital Delhi')">Book Appt</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="fac-card">
+        <div class="fac-img" style="background: linear-gradient(135deg,#1a1a0a,#0d0d04);">
+          <div class="fac-img-icon">💊</div>
+          <div class="fac-img-gradient"></div>
+          <div class="fac-badge open">Open 24/7</div>
+          <div class="fac-dist">📍 0.3 km</div>
+        </div>
+        <div class="fac-body">
+          <div class="fac-type">Pharmacy</div>
+          <div class="fac-name">MedPlus Pharmacy</div>
+          <div class="fac-address">Laxmi Nagar, Delhi</div>
+          <div class="fac-tags">
+            <span class="fac-tag">Prescription</span><span class="fac-tag">OTC Meds</span><span class="fac-tag">Home Delivery</span>
+          </div>
+          <div class="fac-meta">
+            <span class="fac-rating">★ 4.6</span><span class="fac-reviews">(874 reviews)</span><span class="fac-wait">Stock: <strong>In stock</strong></span>
+          </div>
+          <div class="fac-actions">
+            <button class="btn-dir" onclick="window.open('https://maps.google.com')">Directions</button>
+            <button class="btn-book" onclick="openBookingModal('MedPlus Pharmacy')">Order Meds</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="fac-card">
+        <div class="fac-img" style="background: linear-gradient(135deg,#0a1a2a,#04101c);">
+          <div class="fac-img-icon">🩺</div>
+          <div class="fac-img-gradient"></div>
+          <div class="fac-badge busy">Busy</div>
+          <div class="fac-dist">📍 1.4 km</div>
+        </div>
+        <div class="fac-body">
+          <div class="fac-type">Diagnostic Centre</div>
+          <div class="fac-name">Metropolis Labs</div>
+          <div class="fac-address">Mayur Vihar, Delhi</div>
+          <div class="fac-tags">
+            <span class="fac-tag">Blood Tests</span><span class="fac-tag">MRI / CT</span><span class="fac-tag">X-Ray</span>
+          </div>
+          <div class="fac-meta">
+            <span class="fac-rating">★ 4.7</span><span class="fac-reviews">(1.3k reviews)</span><span class="fac-wait">Wait: <strong>~35 min</strong></span>
+          </div>
+          <div class="fac-actions">
+            <button class="btn-dir" onclick="window.open('https://maps.google.com')">Directions</button>
+            <button class="btn-book" onclick="openBookingModal('Metropolis Labs')">Book Test</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="fac-card">
+        <div class="fac-img" style="background: linear-gradient(135deg,#1a0a1a,#0d040d);">
+          <div class="fac-img-icon">🧠</div>
+          <div class="fac-img-gradient"></div>
+          <div class="fac-badge open">Open Now</div>
+          <div class="fac-dist">📍 2.1 km</div>
+        </div>
+        <div class="fac-body">
+          <div class="fac-type">Mental Health Clinic</div>
+          <div class="fac-name">MindWell Wellness Centre</div>
+          <div class="fac-address">Preet Vihar, Delhi</div>
+          <div class="fac-tags">
+            <span class="fac-tag">Psychiatry</span><span class="fac-tag">Therapy</span><span class="fac-tag">Counselling</span>
+          </div>
+          <div class="fac-meta">
+            <span class="fac-rating">★ 4.9</span><span class="fac-reviews">(421 reviews)</span><span class="fac-wait">Wait: <strong>~5 min</strong></span>
+          </div>
+          <div class="fac-actions">
+            <button class="btn-dir" onclick="window.open('https://maps.google.com')">Directions</button>
+            <button class="btn-book" onclick="openBookingModal('MindWell Wellness Centre')">Book Session</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="fac-card">
+        <div class="fac-img" style="background: linear-gradient(135deg,#0a2a1a,#04180d);">
+          <div class="fac-img-icon">🦷</div>
+          <div class="fac-img-gradient"></div>
+          <div class="fac-badge open">Open Now</div>
+          <div class="fac-dist">📍 0.6 km</div>
+        </div>
+        <div class="fac-body">
+          <div class="fac-type">Dental Clinic</div>
+          <div class="fac-name">SmilePro Dental Studio</div>
+          <div class="fac-address">Vasundhara Enclave, Delhi</div>
+          <div class="fac-tags">
+            <span class="fac-tag">Implants</span><span class="fac-tag">Braces</span><span class="fac-tag">Root Canal</span>
+          </div>
+          <div class="fac-meta">
+            <span class="fac-rating">★ 4.5</span><span class="fac-reviews">(658 reviews)</span><span class="fac-wait">Wait: <strong>~20 min</strong></span>
+          </div>
+          <div class="fac-actions">
+            <button class="btn-dir" onclick="window.open('https://maps.google.com')">Directions</button>
+            <button class="btn-book" onclick="openBookingModal('SmilePro Dental Studio')">Book Appt</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="fac-card">
+        <div class="fac-img" style="background: linear-gradient(135deg,#2a1a0a,#180d04);">
+          <div class="fac-img-icon">❤️</div>
+          <div class="fac-img-gradient"></div>
+          <div class="fac-badge open">Open Now</div>
+          <div class="fac-dist">📍 3.2 km</div>
+        </div>
+        <div class="fac-body">
+          <div class="fac-type">Cardiology Centre</div>
+          <div class="fac-name">HeartCare Institute</div>
+          <div class="fac-address">Karkardooma, Delhi</div>
+          <div class="fac-tags">
+            <span class="fac-tag">Angiography</span><span class="fac-tag">ECG</span><span class="fac-tag">Bypass</span>
+          </div>
+          <div class="fac-meta">
+            <span class="fac-rating">★ 4.8</span><span class="fac-reviews">(1.8k reviews)</span><span class="fac-wait">Wait: <strong>~8 min</strong></span>
+          </div>
+          <div class="fac-actions">
+            <button class="btn-dir" onclick="window.open('https://maps.google.com')">Directions</button>
+            <button class="btn-book" onclick="openBookingModal('HeartCare Institute')">Book Appt</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── MAP ─── -->
+  <div id="map" class="map-section reveal">
+    <div class="section-tag" style="text-align:center;margin-bottom:.5rem">Live Map</div>
+    <h2 class="section-title" style="text-align:center;margin-bottom:1.5rem">Everything on a <em>single map</em></h2>
+    <div class="map-container">
+      <div class="map-placeholder"></div>
+      <div class="map-grid"></div>
+
+      <!-- Fake roads -->
+      <div class="map-road map-road-h" style="top:40%"></div>
+      <div class="map-road map-road-h" style="top:65%"></div>
+      <div class="map-road map-road-v" style="left:30%"></div>
+      <div class="map-road map-road-v" style="left:60%"></div>
+
+      <!-- Pins -->
+      <div class="map-pin" style="top:38%; left:28%">
+        <div class="pin-dot" style="background:var(--urgent)"></div>
+        <div class="pin-label">Apollo Hospital</div>
+      </div>
+      <div class="map-pin" style="top:55%; left:55%">
+        <div class="pin-dot" style="background:var(--mint)"></div>
+        <div class="pin-label">MedPlus Pharmacy</div>
+      </div>
+      <div class="map-pin" style="top:25%; left:62%">
+        <div class="pin-dot" style="background:var(--warm)"></div>
+        <div class="pin-label">Metropolis Labs</div>
+      </div>
+      <div class="map-pin" style="top:65%; left:35%">
+        <div class="pin-dot" style="background:var(--mint)"></div>
+        <div class="pin-label">SmilePro Dental</div>
+      </div>
+      <div class="map-pin" style="top:45%; left:72%">
+        <div class="pin-dot" style="background:var(--mint)"></div>
+        <div class="pin-label">HeartCare Institute</div>
+      </div>
+      <!-- User location -->
+      <div class="map-pin" style="top:50%; left:48%">
+        <div class="pin-dot" style="background:#fff; box-shadow:0 0 0 4px rgba(255,255,255,.2), 0 0 16px rgba(0,197,142,.6)"></div>
+        <div class="pin-label" style="color:var(--mint); font-weight:600">You</div>
+      </div>
+
+      <!-- Info card -->
+      <div class="map-overlay-card">
+        <div class="map-oc-title">Apollo Hospital Delhi</div>
+        <div class="map-oc-sub">Multi-Specialty · ICU · Emergency</div>
+        <div class="map-oc-dist">📍 0.8 km away · ★ 4.8</div>
+      </div>
+
+      <!-- Zoom controls -->
+      <div class="map-zoom">
+        <button class="zoom-btn">＋</button>
+        <button class="zoom-btn">−</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── BOOKING MODAL (NEW) ─── -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeBookingModal()">&times;</button>
+      <h3>Book Appointment</h3>
+      <p>Secure your slot at <strong id="modalFacilityName" style="color:var(--mint);">Facility</strong></p>
+      
+      <form id="bookingForm" onsubmit="handleBooking(event)">
+        <div class="form-group">
+          <label>Patient Name</label>
+          <input type="text" placeholder="Enter full name" required />
+        </div>
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date" required />
+        </div>
+        <div class="form-group">
+          <label>Preferred Time</label>
+          <select required>
+            <option value="">Select a time slot</option>
+            <option>Morning (09:00 - 12:00)</option>
+            <option>Afternoon (12:00 - 16:00)</option>
+            <option>Evening (16:00 - 20:00)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit">Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-cross"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="0" width="4" height="14" rx="1" fill="#041c18"/><rect x="0" y="5" width="14" height="4" rx="1" fill="#041c18"/></svg></div>
+          Med<span>Near</span>
+        </div>
+        <p>Healthcare found instantly. Across every city, every neighbourhood, 24/7.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Link to external JS -->
+  <script src="script.js"></script>
+</body>
+</html>
